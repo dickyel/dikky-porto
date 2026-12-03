@@ -1,8 +1,14 @@
 {
   "version": 2,
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "composer install --no-dev --prefer-dist --optimize-autoloader --ignore-platform-reqs",
+  "outputDirectory": "public",
   "functions": {
     "api/index.php": {
-      "runtime": "vercel-php@0.7.3"
+      "runtime": "vercel-php@0.9.0",
+      "memory": 1024,
+      "maxDuration": 30
     }
   },
   "routes": [
@@ -16,6 +22,7 @@
   "env": {
     "APP_ENV": "production",
     "APP_DEBUG": "false",
+    "APP_URL": "https://dikky-porto.vercel.app",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
@@ -25,6 +32,10 @@
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
     "SESSION_SECURE_COOKIE": "true",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": "/tmp/database.sqlite",
+    "FILESYSTEM_DISK": "local",
+    "QUEUE_CONNECTION": "sync",
     "LOG_CHANNEL": "stderr",
     "LOG_STACK": "stderr"
   }
