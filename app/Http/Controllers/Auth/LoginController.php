@@ -29,6 +29,16 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
+            if (! Auth::user()?->is_admin) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()
+                    ->withInput($request->only('email'))
+                    ->withErrors(['email' => 'Akun ini tidak punya akses admin.']);
+            }
+
             return redirect()->intended(route('admin.dashboard'));
         }
 

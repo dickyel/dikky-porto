@@ -20,7 +20,7 @@ class TestimonialController extends Controller
 
     public function create(): View
     {
-        return view('admin.testimonials.form', ['testimonial' => new Testimonial()]);
+        return view('admin.testimonials.form', ['testimonial' => new Testimonial]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -56,8 +56,8 @@ class TestimonialController extends Controller
             'quote' => ['required', 'string'],
             'author_name' => ['required', 'string', 'max:255'],
             'author_role' => ['nullable', 'string', 'max:255'],
-            'avatar_file' => ['nullable', 'image', 'max:5120'],
-            'visual_file' => ['nullable', 'image', 'max:5120'],
+            'avatar_file' => ['nullable', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+            'visual_file' => ['nullable', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'featured' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],

@@ -22,7 +22,7 @@ class ToolController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'icon_key' => ['nullable', 'string', 'max:50'],
-            'icon_url' => ['nullable', 'url', 'max:2048'],
+            'icon_url' => ['nullable', 'url:http,https', 'max:2048'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
@@ -39,7 +39,7 @@ class ToolController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'icon_key' => ['nullable', 'string', 'max:50'],
-            'icon_url' => ['nullable', 'url', 'max:2048'],
+            'icon_url' => ['nullable', 'url:http,https', 'max:2048'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
         ]);

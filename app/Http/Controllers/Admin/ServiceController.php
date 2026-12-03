@@ -20,7 +20,7 @@ class ServiceController extends Controller
 
     public function create(): View
     {
-        return view('admin.services.form', ['service' => new Service()]);
+        return view('admin.services.form', ['service' => new Service]);
     }
 
     public function store(Request $request): RedirectResponse
@@ -55,8 +55,8 @@ class ServiceController extends Controller
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'thumbnail_file' => ['nullable', 'image', 'max:5120'],
-            'preview_file' => ['nullable', 'image', 'max:5120'],
+            'thumbnail_file' => ['nullable', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+            'preview_file' => ['nullable', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'stat_values' => ['nullable', 'array'],
             'stat_labels' => ['nullable', 'array'],
             'sort_order' => ['nullable', 'integer', 'min:0'],

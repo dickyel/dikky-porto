@@ -123,12 +123,7 @@
     isLoggedIn() {
       return localStorage.getItem(AUTH_KEY) === "1";
     },
-    login(username, password) {
-      if (username === "admin" && password === "admin123") {
-        localStorage.setItem(AUTH_KEY, "1");
-        localStorage.setItem("dikky_portfolio_user", "Dikky Admin");
-        return true;
-      }
+    login() {
       return false;
     },
     logout() {

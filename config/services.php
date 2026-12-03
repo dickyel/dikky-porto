@@ -39,4 +39,9 @@ return [
         'measurement_id' => env('GOOGLE_ANALYTICS_ID'),
     ],
 
+    'admin' => [
+        'email' => env('ADMIN_EMAIL', 'admin@dikky.dev'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 ];

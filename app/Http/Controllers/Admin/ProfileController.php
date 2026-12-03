@@ -24,9 +24,32 @@ class ProfileController extends Controller
             'greeting' => ['required', 'string', 'max:255'],
             'headline' => ['required', 'string', 'max:255'],
             'hire_label' => ['required', 'string', 'max:100'],
-            'hire_url' => ['required', 'string', 'max:255'],
+            'hire_url' => [
+                'required',
+                'string',
+                'max:255',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $value = trim((string) $value);
+
+                    if (str_starts_with($value, '#') || str_starts_with($value, '/')) {
+                        return;
+                    }
+
+                    if (! filter_var($value, FILTER_VALIDATE_URL)) {
+                        $fail('URL hire harus berupa link http(s), path, atau anchor (#).');
+
+                        return;
+                    }
+
+                    $scheme = strtolower((string) parse_url($value, PHP_URL_SCHEME));
+
+                    if (! in_array($scheme, ['http', 'https'], true)) {
+                        $fail('URL hire hanya boleh memakai skema http atau https.');
+                    }
+                },
+            ],
             'bio' => ['required', 'string'],
-            'photo_file' => ['nullable', 'image', 'max:5120'],
+            'photo_file' => ['nullable', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'availability' => ['required', 'string', 'max:255'],
             'about_dark_1' => ['nullable', 'string'],
             'about_mute_1' => ['nullable', 'string'],

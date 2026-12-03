@@ -22,7 +22,7 @@ class ProjectController extends Controller
     public function create(): View
     {
         return view('admin.projects.form', [
-            'project' => new Project(),
+            'project' => new Project,
         ]);
     }
 
@@ -75,11 +75,11 @@ class ProjectController extends Controller
             'category' => ['required', 'string', 'max:255'],
             'client' => ['required', 'string', 'max:255'],
             'year' => ['required', 'string', 'max:10'],
-            'cover_file' => [$isUpdate ? 'nullable' : 'required', 'image', 'max:5120'],
+            'cover_file' => [$isUpdate ? 'nullable' : 'required', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
             'gallery_files' => ['nullable', 'array'],
-            'gallery_files.*' => ['image', 'max:5120'],
+            'gallery_files.*' => ['mimes:jpeg,jpg,png,webp', 'max:5120'],
             'keep_gallery' => ['nullable', 'array'],
-            'keep_gallery.*' => ['string'],
+            'keep_gallery.*' => ['string', 'max:2048'],
             'summary' => ['required', 'string'],
             'description' => ['required', 'string'],
             'tags' => ['nullable', 'string'],
@@ -113,8 +113,16 @@ class ProjectController extends Controller
             $payload['cover'] = $project->cover;
         }
 
+        $allowedGallery = collect($project?->gallery ?? [])
+            ->filter(fn ($path) => is_string($path) && $path !== '')
+            ->values();
+
         $gallery = collect($request->input('keep_gallery', $project?->gallery ?? []))
-            ->filter()
+            ->filter(fn ($path) => is_string($path) && $path !== '')
+            ->when(
+                $project !== null,
+                fn ($paths) => $paths->filter(fn ($path) => $allowedGallery->contains($path))
+            )
             ->values()
             ->all();
 

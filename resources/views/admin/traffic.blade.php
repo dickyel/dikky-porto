@@ -53,7 +53,7 @@
       @if($topPages->isEmpty())
         <p class="admin-lead">Belum ada data. Buka website dulu supaya traffic masuk.</p>
       @else
-        <div class="admin-table-wrap" style="box-shadow:none;border:0">
+        <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
               <tr>
@@ -79,8 +79,8 @@
       @if($recent->isEmpty())
         <p class="admin-lead">Belum ada kunjungan tercatat.</p>
       @else
-        <div class="admin-table-wrap" style="box-shadow:none;border:0">
-          <table class="admin-table">
+        <div class="admin-table-wrap">
+          <table class="admin-table traffic-recent-table">
             <thead>
               <tr>
                 <th>Waktu</th>

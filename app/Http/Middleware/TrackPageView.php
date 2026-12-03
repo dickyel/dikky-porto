@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\PageView;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\Response;
 
 class TrackPageView
@@ -70,10 +71,26 @@ class TrackPageView
             }
         }
 
-        // Hindari hit asset yang kebawa ke web middleware.
         if (preg_match('/\.(css|js|jpg|jpeg|png|gif|webp|svg|ico|map|woff2?|ttf)$/i', $path)) {
             return false;
         }
+
+        $ip = $request->ip() ?: 'unknown';
+        $normalizedPath = '/'.ltrim($path, '/');
+        $dedupeKey = 'pageview:'.sha1($ip.'|'.$normalizedPath);
+
+        if (! Cache::add($dedupeKey, true, now()->addSeconds(30))) {
+            return false;
+        }
+
+        $burstKey = 'pageview-burst:'.sha1($ip);
+        $hits = (int) Cache::get($burstKey, 0);
+
+        if ($hits >= 60) {
+            return false;
+        }
+
+        Cache::put($burstKey, $hits + 1, now()->addMinute());
 
         return true;
     }

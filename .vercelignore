@@ -1,0 +1,11 @@
+/.cursor
+/.claude
+/_legacy
+/node_modules
+/tests
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/views
+*.md
+.phpunit.result.cache

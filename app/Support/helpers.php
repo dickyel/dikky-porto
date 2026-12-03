@@ -28,3 +28,30 @@ if (! function_exists('media_url')) {
         return asset($path);
     }
 }
+
+if (! function_exists('safe_href')) {
+    function safe_href(?string $url, string $fallback = '#'): string
+    {
+        $url = trim((string) $url);
+
+        if ($url === '') {
+            return $fallback;
+        }
+
+        if (str_starts_with($url, '#')) {
+            return $url;
+        }
+
+        if (str_starts_with($url, '/')) {
+            return $url;
+        }
+
+        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+
+        if (in_array($scheme, ['http', 'https'], true)) {
+            return $url;
+        }
+
+        return $fallback;
+    }
+}

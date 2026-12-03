@@ -533,8 +533,9 @@ body.is-lightbox-open {
 .admin-body {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   background: var(--bg);
+  overflow-x: hidden;
 }
 
 .admin-overlay {
@@ -927,6 +928,7 @@ body.is-lightbox-open {
   padding: 1.25rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
   margin-bottom: 1.25rem;
+  min-width: 0;
 }
 
 .traffic-card h2 {
@@ -948,6 +950,7 @@ body.is-lightbox-open {
   display: grid;
   justify-items: center;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .traffic-bar-track {
@@ -976,12 +979,64 @@ body.is-lightbox-open {
   font-size: 0.72rem;
   color: var(--ink-mute);
   font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .traffic-split {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+  align-items: start;
+}
+
+.traffic-split > .traffic-card {
+  margin-bottom: 0;
+}
+
+.traffic-card .admin-table-wrap {
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  max-width: 100%;
+}
+
+.traffic-card .admin-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.traffic-card .admin-table th,
+.traffic-card .admin-table td {
+  padding: 0.75rem 0.55rem;
+}
+
+.traffic-card .admin-table code,
+.traffic-card .admin-table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.traffic-card .admin-table:not(.traffic-recent-table) th:last-child,
+.traffic-card .admin-table:not(.traffic-recent-table) td:last-child {
+  width: 4.5rem;
+  white-space: nowrap;
+}
+
+.traffic-recent-table {
+  min-width: 420px;
+}
+
+.traffic-recent-table th:nth-child(1),
+.traffic-recent-table td:nth-child(1) {
+  width: 6.5rem;
+  white-space: nowrap;
+}
+
+.traffic-recent-table th:nth-child(3),
+.traffic-recent-table td:nth-child(3) {
+  width: 7.5rem;
+  white-space: nowrap;
 }
 
 .admin-table-wrap {
@@ -989,7 +1044,9 @@ body.is-lightbox-open {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-soft);
+  max-width: 100%;
 }
 
 .admin-table {
@@ -1287,6 +1344,12 @@ input[type="file"] {
 
   .traffic-bars {
     gap: 0.35rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .traffic-bar-item span {
+    font-size: 0.65rem;
   }
 
   .recent-card {
@@ -1298,9 +1361,50 @@ input[type="file"] {
   }
 }
 
+@media (max-width: 1200px) {
+  .traffic-split {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .traffic-summary .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1100px) and (min-width: 981px) {
   .quick-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .traffic-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .traffic-summary .stat-card:last-child {
+    grid-column: auto;
+  }
+
+  .admin-top {
+    align-items: flex-start;
+  }
+
+  .traffic-card {
+    padding: 1rem;
+  }
+
+  .admin-table {
+    min-width: 560px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 0.75rem 0.8rem;
   }
 }
 

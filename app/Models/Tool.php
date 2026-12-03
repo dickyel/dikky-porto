@@ -10,7 +10,6 @@ class Tool extends Model
     protected $fillable = [
         'name',
         'icon_key',
-        'icon_svg',
         'icon_url',
         'sort_order',
         'is_active',
@@ -31,11 +30,19 @@ class Tool extends Model
     public function renderIcon(): string
     {
         if (filled($this->icon_svg)) {
-            return $this->icon_svg;
+            $safeSvg = $this->sanitizeSvg((string) $this->icon_svg);
+
+            if ($safeSvg !== '') {
+                return $safeSvg;
+            }
         }
 
         if (filled($this->icon_url)) {
-            return '<img src="'.e($this->icon_url).'" alt="'.e($this->name).'" width="18" height="18" />';
+            $safeUrl = safe_href($this->icon_url, '');
+
+            if ($safeUrl !== '') {
+                return '<img src="'.e($safeUrl).'" alt="'.e($this->name).'" width="18" height="18" />';
+            }
         }
 
         return match ($this->icon_key) {
@@ -46,5 +53,16 @@ class Tool extends Model
             'notion' => '<svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M4 4h12l4 3v13H8l-4-3V4zm3 3v10h2V9h5v8h2V7H7z"/></svg>',
             default => '<span style="font-size:11px;font-weight:700">'.e(strtoupper(substr($this->name, 0, 2))).'</span>',
         };
+    }
+
+    private function sanitizeSvg(string $svg): string
+    {
+        if (preg_match('/<script|on[a-z]+\s*=|javascript:|data:/i', $svg) === 1) {
+            return '';
+        }
+
+        $clean = strip_tags($svg, '<svg><g><path><circle><rect><line><polyline><polygon><ellipse><title><desc><defs><use>');
+
+        return trim($clean);
     }
 }

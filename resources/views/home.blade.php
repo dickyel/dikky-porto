@@ -48,7 +48,7 @@
         <div class="hero-content">
           <p class="hero-greeting reveal">{!! nl2br(e($profile->greeting)) !!}</p>
           <h1 class="hero-title reveal">{!! nl2br(e($profile->headline)) !!}</h1>
-          <a href="{{ $profile->hire_url }}" class="btn btn-accent reveal">{{ $profile->hire_label }}</a>
+          <a href="{{ safe_href($profile->hire_url, '#contact') }}" class="btn btn-accent reveal">{{ $profile->hire_label }}</a>
           <p class="hero-sub reveal">{{ $profile->bio }}</p>
         </div>
 

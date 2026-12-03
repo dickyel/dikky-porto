@@ -27,7 +27,7 @@
       @csrf
       <label>
         <span>Email</span>
-        <input type="email" name="email" required value="{{ old('email', 'admin@dikky.dev') }}" placeholder="admin@dikky.dev" />
+        <input type="email" name="email" required value="{{ old('email') }}" placeholder="Email admin" />
       </label>
       <label>
         <span>Password</span>
@@ -36,7 +36,6 @@
       <button type="submit" class="btn btn-accent btn-lg" style="width:100%">Login</button>
     </form>
 
-    <p class="auth-hint">Demo: <strong>admin@dikky.dev</strong> / <strong>admin123</strong></p>
     <a class="text-link" href="{{ route('home') }}">← Kembali ke website</a>
   </main>
 </body>
