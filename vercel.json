@@ -22,7 +22,8 @@
   "env": {
     "APP_ENV": "production",
     "APP_DEBUG": "false",
-    "APP_URL": "https://dikky-porto.vercel.app",
+    "APP_URL": "https://dikky.temayra.my.id",
+    "ASSET_URL": "https://dikky.temayra.my.id",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
