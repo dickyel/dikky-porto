@@ -97,6 +97,8 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Required for Neon on serverless PHP without SNI support.
+            'neon_endpoint' => env('DB_ENDPOINT_ID'),
         ],
 
         'sqlsrv' => [

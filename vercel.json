@@ -21,9 +21,7 @@
   ],
   "env": {
     "APP_ENV": "production",
-    "APP_DEBUG": "false",
     "APP_URL": "https://dikky.temayra.my.id",
-    "ASSET_URL": "https://dikky.temayra.my.id",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
@@ -33,8 +31,6 @@
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
     "SESSION_SECURE_COOKIE": "true",
-    "DB_CONNECTION": "sqlite",
-    "DB_DATABASE": "/tmp/database.sqlite",
     "FILESYSTEM_DISK": "local",
     "QUEUE_CONNECTION": "sync",
     "LOG_CHANNEL": "stderr",
