@@ -16,148 +16,124 @@ class ContentSeeder extends Seeder
         SiteProfile::query()->updateOrCreate(
             ['id' => 1],
             [
-                'greeting' => "Hey 👋 I'm Dikky",
-                'headline' => "Designer &\nDeveloper",
+                'greeting' => "Hello, I'm Dikky",
+                'headline' => "Web Developer\n& UI/UX",
                 'hire_label' => 'Hire Me',
-                'hire_url' => '#contact',
-                'bio' => 'Lead Product Design and Developer based in Jakarta, crafting digital products with 8+ years of experience.',
+                'hire_url' => 'mailto:muhammad.dicky7@gmail.com',
+                'bio' => 'Fresh graduate and freelancer — Web Developer & UI/UX. Eager to keep learning, contribute in team or solo work, and grow professionally.',
                 'photo' => 'src/foto.jpeg',
                 'availability' => '(Available for Work)',
-                'about_dark_1' => "Welcome to my portfolio! I'm Dikky,",
-                'about_mute_1' => ' a passionate designer & developer who turns ideas into polished digital products.',
-                'about_dark_2' => ' I help startups and founders ship interfaces that feel simple,',
-                'about_mute_2' => ' memorable, and ready for real users.',
-                'about_cta_label' => 'See my latest work',
-                'services_heading' => "The coolest Services\nI provide!",
-                'services_subtext' => 'From first sketch to shipped product — design systems, websites, and apps built with care.',
+                'about_dark_1' => 'Hello, my name is Muhammad Dikky Purwanto,',
+                'about_mute_1' => ' a fresh graduate and freelancer focused on web development and UI/UX.',
+                'about_dark_2' => ' I have experience working in teams and individually — from Flutter UI slicing to Laravel fullstack apps,',
+                'about_mute_2' => ' and I am confident I can contribute positively while continuing to grow.',
+                'about_cta_label' => 'See my portfolio',
+                'services_heading' => "Services\nI provide",
+                'services_subtext' => 'UI/UX design, Flutter frontend, and fullstack web with Laravel — based on real client and internship work.',
                 'services_button_label' => 'Hire Me',
-                'showcase_heading' => "Check out our\nawesome showcase!",
+                'showcase_heading' => "Selected work\nfrom my portfolio",
                 'contact_eyebrow' => 'Have a project in mind?',
-                'contact_heading' => "Let's build something\nworth shipping.",
-                'contact_email' => 'hello@dikky.dev',
+                'contact_heading' => "Let's build something\nuseful together.",
+                'contact_email' => 'muhammad.dicky7@gmail.com',
             ]
         );
 
         $tools = [
-            ['name' => 'Figma', 'icon_key' => 'figma', 'sort_order' => 1],
-            ['name' => 'Framer', 'icon_key' => 'framer', 'sort_order' => 2],
-            ['name' => 'Webflow', 'icon_key' => 'webflow', 'sort_order' => 3],
-            ['name' => 'After Effects', 'icon_key' => 'after-effects', 'sort_order' => 4],
+            ['name' => 'Laravel', 'icon_key' => null, 'sort_order' => 1],
+            ['name' => 'MySQL', 'icon_key' => null, 'sort_order' => 2],
+            ['name' => 'Flutter', 'icon_key' => null, 'sort_order' => 3],
+            ['name' => 'Figma', 'icon_key' => 'figma', 'sort_order' => 4],
+            ['name' => 'Adobe XD', 'icon_key' => null, 'sort_order' => 5],
+            ['name' => 'UI/UX Design', 'icon_key' => null, 'sort_order' => 6],
+            ['name' => 'HTML / CSS / JS', 'icon_key' => null, 'sort_order' => 7],
+            ['name' => 'Canva', 'icon_key' => null, 'sort_order' => 8],
         ];
 
+        $toolNames = [];
+
         foreach ($tools as $tool) {
+            $toolNames[] = $tool['name'];
+
             Tool::query()->updateOrCreate(
                 ['name' => $tool['name']],
                 $tool + ['is_active' => true]
             );
         }
 
+        Tool::query()->whereNotIn('name', $toolNames)->update(['is_active' => false]);
+
         $stats = [
-            ['value' => '08+', 'label' => 'Years of experience', 'sort_order' => 1],
-            ['value' => '120+', 'label' => 'Happy clients', 'sort_order' => 2],
-            ['value' => '18+', 'label' => 'Countries', 'sort_order' => 3],
+            ['value' => '18+', 'label' => 'Portfolio projects', 'sort_order' => 1],
+            ['value' => '3+', 'label' => 'Years building', 'sort_order' => 2],
+            ['value' => 'UI+Web', 'label' => 'Design & code', 'sort_order' => 3],
         ];
 
+        $statLabels = [];
+
         foreach ($stats as $stat) {
+            $statLabels[] = $stat['label'];
+
             HeroStat::query()->updateOrCreate(
                 ['label' => $stat['label']],
                 $stat + ['is_active' => true]
             );
         }
 
+        HeroStat::query()->whereNotIn('label', $statLabels)->update(['is_active' => false]);
+
         $services = [
             [
                 'title' => 'UI/UX Design',
-                'description' => 'End-to-end product design — research, wireframes, high-fidelity UI, and interactive prototypes that keep teams aligned.',
-                'thumbnail' => 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=120&h=120&fit=crop',
-                'preview_image' => 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=640&h=800&fit=crop',
+                'description' => 'Mobile and web interface design in Figma / Adobe XD — from onboarding and marketplace flows to travel and streaming app concepts.',
+                'thumbnail' => 'media/projects/swa-mobile-ui.jpg',
+                'preview_image' => 'media/projects/hubtv-ui.jpg',
                 'stats' => [
-                    ['value' => '200+', 'label' => 'Web Sites'],
-                    ['value' => '130+', 'label' => 'Projects Done'],
-                    ['value' => '08+', 'label' => 'Years Exp'],
+                    ['value' => '8+', 'label' => 'UI Case Studies'],
+                    ['value' => 'Figma', 'label' => 'Primary Tool'],
+                    ['value' => 'XD', 'label' => 'Also Used'],
                 ],
                 'sort_order' => 1,
             ],
             [
                 'title' => 'Web Development',
-                'description' => 'Fast, accessible frontends with clean architecture — landing pages, marketing sites, and web apps that perform under pressure.',
-                'thumbnail' => 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=120&h=120&fit=crop',
-                'preview_image' => 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=640&h=800&fit=crop',
+                'description' => 'Fullstack web with Laravel & MySQL — rental e-commerce, leave request systems, brand landing pages, and internal tools.',
+                'thumbnail' => 'media/projects/ecommerce-penyewaan.jpg',
+                'preview_image' => 'media/projects/wedin-online.jpg',
                 'stats' => [
-                    ['value' => '90+', 'label' => 'Sites Built'],
-                    ['value' => '40+', 'label' => 'Web Apps'],
-                    ['value' => '99%', 'label' => 'Lighthouse'],
+                    ['value' => 'Laravel', 'label' => 'Framework'],
+                    ['value' => 'MySQL', 'label' => 'Database'],
+                    ['value' => '6+', 'label' => 'Web Projects'],
                 ],
                 'sort_order' => 2,
             ],
             [
-                'title' => 'Motion Design',
-                'description' => 'Micro-interactions and brand motion that make interfaces feel alive — without slowing the experience down.',
-                'thumbnail' => 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=120&h=120&fit=crop',
-                'preview_image' => 'https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=640&h=800&fit=crop',
+                'title' => 'Flutter Frontend',
+                'description' => 'Slicing UI into Flutter and adjusting programs to match designs — internship and personal builds for travel, donations, and rental apps.',
+                'thumbnail' => 'media/projects/traveltriple-flutter.jpg',
+                'preview_image' => 'media/projects/donations-flutter.jpg',
                 'stats' => [
-                    ['value' => '60+', 'label' => 'Motion Sets'],
-                    ['value' => '25+', 'label' => 'Brand Films'],
-                    ['value' => '12+', 'label' => 'Awards'],
+                    ['value' => 'Dart', 'label' => 'Language'],
+                    ['value' => '4+', 'label' => 'App Builds'],
+                    ['value' => 'UI Slice', 'label' => 'Focus'],
                 ],
                 'sort_order' => 3,
             ],
-            [
-                'title' => 'App Development',
-                'description' => 'Cross-platform mobile experiences focused on clarity, speed, and conversion — from MVP to polished release.',
-                'thumbnail' => 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=120&h=120&fit=crop',
-                'preview_image' => 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=640&h=800&fit=crop',
-                'stats' => [
-                    ['value' => '35+', 'label' => 'Apps Shipped'],
-                    ['value' => '4.8', 'label' => 'Avg Rating'],
-                    ['value' => '1M+', 'label' => 'Downloads'],
-                ],
-                'sort_order' => 4,
-            ],
         ];
 
+        $serviceTitles = [];
+
         foreach ($services as $service) {
+            $serviceTitles[] = $service['title'];
+
             Service::query()->updateOrCreate(
                 ['title' => $service['title']],
                 $service + ['is_active' => true]
             );
         }
 
-        $testimonials = [
-            [
-                'quote' => 'Dikky turned our messy brief into a product people actually love using. Clear, fast, and sharp.',
-                'author_name' => 'Sarah Mitchell',
-                'author_role' => 'CEO, Northlane',
-                'avatar' => 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=faces',
-                'visual_image' => null,
-                'featured' => false,
-                'sort_order' => 1,
-            ],
-            [
-                'quote' => 'Working with Dikky felt like adding a design partner, not a freelancer. The UI quality raised our whole brand.',
-                'author_name' => 'James Carter',
-                'author_role' => 'Founder, Voltgear',
-                'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=faces',
-                'visual_image' => 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&h=280&fit=crop',
-                'featured' => true,
-                'sort_order' => 2,
-            ],
-            [
-                'quote' => 'From wireframes to launch, every detail was intentional. Our conversion rate jumped in the first month.',
-                'author_name' => 'Amina Rahman',
-                'author_role' => 'CPO, Softly',
-                'avatar' => 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=faces',
-                'visual_image' => null,
-                'featured' => false,
-                'sort_order' => 3,
-            ],
-        ];
+        Service::query()->whereNotIn('title', $serviceTitles)->update(['is_active' => false]);
 
-        foreach ($testimonials as $item) {
-            Testimonial::query()->updateOrCreate(
-                ['author_name' => $item['author_name']],
-                $item + ['is_active' => true]
-            );
-        }
+        // CV PDF does not include client testimonials — hide demo quotes.
+        Testimonial::query()->update(['is_active' => false]);
     }
 }
