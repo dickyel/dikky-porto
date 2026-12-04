@@ -153,9 +153,7 @@
     <section id="portfolio" class="portfolio">
       <div class="portfolio-head">
         <h2 class="section-title reveal">{!! nl2br(e($profile->showcase_heading)) !!}</h2>
-        @if($featured)
-          <a href="{{ route('projects.show', $featured) }}" class="text-link reveal">View all work <span aria-hidden="true">↗</span></a>
-        @endif
+        <a href="#portfolio" class="text-link reveal">{{ $projects->count() + ($featured ? 1 : 0) }} projects <span aria-hidden="true">↗</span></a>
       </div>
 
       @if($featured)
@@ -180,6 +178,9 @@
               <div class="project-info">
                 <h3>{{ $project->title }}</h3>
                 <p>{{ $project->category }}</p>
+                @if(filled($project->summary))
+                  <p class="project-summary">{{ $project->summary }}</p>
+                @endif
               </div>
             </a>
           @endforeach

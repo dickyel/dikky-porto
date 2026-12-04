@@ -29,7 +29,6 @@ class HomeController extends Controller
         $projects = Project::query()
             ->when($featured, fn ($q) => $q->where('id', '!=', $featured->id))
             ->latest()
-            ->take(4)
             ->get();
 
         if (! $featured) {
